@@ -1,0 +1,24 @@
+# Large audio caches & archives (hosted on Google Drive)
+cache_ogg/
+cache_wav/
+*.zip
+*.ogg
+*.wav
+
+# Extracted game data, logs, and personal runtime config
+data/
+voice_ref/
+samples_preview/
+*.log
+config.json
+
+# Legacy/unused helper scripts
+tts_engine.py
+prepare_male_voice_ref.py
+
+# Python environment & bytecode
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
