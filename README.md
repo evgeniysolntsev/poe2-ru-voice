@@ -9,13 +9,14 @@
 
 ---
 
-## Скачать готовый пак озвучки (~290 МБ кэша)
+## Скачать готовый пак озвучки (~294 МБ)
 
-Полный архив `poe2_ru_voice_pack.zip` (код + все 15 858 готовых `.ogg`-файлов) доступен на Google Drive:
+Полный архив `poe2_ru_voice_pack.zip` (код + все 15 858 готовых `.ogg`-файлов):
 
-👉 **[Скачать с Google Drive](https://drive.google.com/drive/folders/1pFOBd-4CRp8HTAUcABgl0alCnQ1mSGEp?usp=sharing)**
+- 👉 **[Скачать с GitHub Releases (`v1.0.0`)](https://github.com/evgeniysolntsev/poe2-ru-voice/releases/latest)**
+- 👉 **[Скачать с Google Drive (зеркало)](https://drive.google.com/drive/folders/1pFOBd-4CRp8HTAUcABgl0alCnQ1mSGEp?usp=sharing)**
 
-*(В репозитории GitHub лежит только исходный код и скрипты сборки без 300-мегабайтного аудиокэша.)*
+*(В самом Git-коде репозитория лежит только исходный код и скрипты сборки; готовый 300-мегабайтный аудиокэш распространяется через релиз и Google Drive.)*
 
 ---
 
