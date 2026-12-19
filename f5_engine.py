@@ -76,7 +76,8 @@ SINGLE_LATIN_MAP = {
 
 def normalize_for_cache(text: str) -> str:
     """Canonical normalization shared by extractor, pre-cacher, and runtime lookup."""
-    s = re.sub(r"<[^>]+>", " ", text)
+    s = re.sub(r"<<[^<>]*>>", " ", text)
+    s = re.sub(r"<[^>]+>", " ", s)
     s = re.sub(r"\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\s+", " ", s).strip().lower()
     return s

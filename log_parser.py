@@ -73,7 +73,8 @@ class DialogueEvent:
 def clean_poe_markup(text: str) -> str:
     """Strip PoE inline markup tags (<...>, {...}) while keeping inner readable text where appropriate."""
     # Tags like <white>{Text} or {Text} -> keep inner text; standalone <tag> -> space
-    s = re.sub(r"<[^>]+>", " ", text)
+    s = re.sub(r"<<[^<>]*>>", " ", text)  # PoE 2 flags like <<set:M>><<set:MS>>
+    s = re.sub(r"<[^>]+>", " ", s)
     s = re.sub(r"\{([^{}]*)\}", r"\1", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
