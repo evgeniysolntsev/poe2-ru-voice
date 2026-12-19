@@ -10,6 +10,7 @@ LOG_LINE_RE = re.compile(
     r"^(\d{4}/\d{2}/\d{2}\s+\d{2}:\d{2}:\d{2})\s+\d+\s+[0-9a-fA-F]+\s+\[INFO Client\s+\d+\]\s+(.*)$"
 )
 
+TS_START_RE = re.compile(r"^\d{4}/\d{2}/\d{2} \d{2}:\d{2}:\d{2} ")
 SPEAKER_MSG_RE = re.compile(r"^([А-ЯЁA-Z][^:\[\]<>@#$%&/\\]{1,45}):\s+(.+)$")
 CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
 
@@ -175,6 +176,7 @@ class ClientLogTailer:
         fh = None
         last_size = 0
         partial = ""
+        pending: str | None = None
         initialized = False
 
         try:
@@ -228,10 +230,21 @@ class ClientLogTailer:
                     partial = ""
                     for item in lines:
                         if item.endswith("\n") or item.endswith("\r"):
-                            yield item.rstrip("\r\n")
+                            text_line = item.rstrip("\r\n")
+                            # Client.txt hard-wraps long lines: glue continuation lines
+                            # (those without a timestamp) back to the previous record.
+                            if TS_START_RE.match(text_line):
+                                if pending is not None:
+                                    yield pending
+                                pending = text_line
+                            elif pending is not None:
+                                pending += text_line
                         else:
                             partial = item
                 else:
+                    if pending is not None:
+                        yield pending
+                        pending = None
                     time.sleep(self.poll_interval)
         finally:
             if fh is not None:
